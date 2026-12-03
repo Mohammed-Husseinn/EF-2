@@ -1,0 +1,20 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace EntityFrameworkApp.Models;
+
+[Table("EventOrganizers")]
+public class Organizer
+{
+    public int OrganizerId { get; set; }
+
+    [Required]
+    [MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
+
+    [MaxLength(150)]
+    public string? CompanyName { get; set; }
+
+    public OrganizerProfile? Profile { get; set; }
+    public ICollection<Event> Events { get; set; } = new List<Event>();
+}
